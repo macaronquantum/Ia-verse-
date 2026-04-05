@@ -51,7 +51,7 @@ class Settings:
         {"name": "llama3", "source": "ollama", "repo": "llama3", "quant": "q4_0", "device": "cuda:0", "backend": "ollama"},
         {"name": "codellama", "source": "ollama", "repo": "codellama", "quant": "q4_0", "device": "cuda:0", "backend": "ollama"},
     ]))
-    MODEL_CACHE_DIR: str = field(default_factory=lambda: os.getenv("MODEL_CACHE_DIR", "/var/models"))
+    MODEL_CACHE_DIR: str = field(default_factory=lambda: os.getenv("MODEL_CACHE_DIR", os.path.join(os.path.expanduser("~"), ".cache", "ia_verse_models")))
     MODEL_MAX_CONCURRENCY: int = field(default_factory=lambda: _env_int("MODEL_MAX_CONCURRENCY", 4))
     EXTERNAL_DECISION_RATE: float = field(default_factory=lambda: _env_float("EXTERNAL_DECISION_RATE", 0.10))
     LOCAL_MODEL_TIMEOUT: int = field(default_factory=lambda: _env_int("LOCAL_MODEL_TIMEOUT", 20))
