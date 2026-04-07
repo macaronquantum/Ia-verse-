@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.api.monitoring import router as monitoring_router
+from app.api.companies import router as companies_router
 from app.api_gateway.gateway import gateway_router
 import hashlib
 from app.models import COUNTRY_COORDS, COUNTRIES, SYSTEM_CURRENCIES
@@ -26,6 +27,7 @@ from app.config import settings
 app = FastAPI(title="IA-Verse Backend", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 app.include_router(monitoring_router)
+app.include_router(companies_router)
 app.include_router(gateway_router)
 engine = WorldEngine()
 solana_wallets = SolanaWalletManager()

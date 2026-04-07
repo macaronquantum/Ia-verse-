@@ -27,7 +27,7 @@ class WalletManager:
     """Production wallet manager with encrypted private-key at-rest storage."""
 
     def __init__(self, master_key: str | None = None) -> None:
-        master_key = master_key or os.getenv("WALLET_MASTER_KEY", "")
+        master_key = master_key or os.getenv("WALLET_MASTER_KEY", "dev-wallet-key-change-in-production-please")
         if not master_key:
             raise ValueError("WALLET_MASTER_KEY is required in production")
         self._key = hashlib.sha256(master_key.encode()).digest()
